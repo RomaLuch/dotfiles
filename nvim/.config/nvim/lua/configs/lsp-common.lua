@@ -18,11 +18,14 @@ function M.on_attach(client, bufnr)
   vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
   vim.keymap.set('n', 'gt', vim.lsp.buf.type_definition, opts)
   vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
-  vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
+  vim.keymap.set('n', 'gr', function()
+    require('telescope.builtin').lsp_references()
+  end, opts)
   vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
   vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
   vim.keymap.set('n', '<Leader>f', function() vim.lsp.buf.format({ async = true }) end, opts)
--- Переход к следующей диагностике
+
+  -- Переход к следующей диагностике
   vim.keymap.set('n', ']d', function()
     vim.diagnostic.jump({ count = 1, float = true })
   end, opts)
@@ -30,6 +33,7 @@ function M.on_attach(client, bufnr)
   -- Переход к предыдущей диагностике
   vim.keymap.set('n', '[d', function()
     vim.diagnostic.jump({ count = -1, float = true })
-  end, opts)end
+  end, opts)
+end
 
 return M
