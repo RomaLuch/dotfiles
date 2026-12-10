@@ -3,26 +3,9 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-local mapLeader = " "
 
--- 1. Подключаем плагин (так как он в pack)
-vim.cmd('packadd nvim-treesitter')
-
--- 2. Настраиваем (используем config БЕЗ s)
-local ok, ts = pcall(require, "nvim-treesitter.config")
-if ok then
-    ts.setup({
-        highlight = { enable = true },
-    })
-end
-
--- 3. Тот самый "двигатель", который включает подсветку
--- Это лаконичная версия твоей автокоманды
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "go", "gomod", "gowork", "gosum" },
-    callback = function() vim.treesitter.start() end,
-})
-
+-- Подсветка синтаксиса включается nvim-treesitter автоматически
+-- для установленных парсеров (установка: :TSInstall <lang>).
 require('onedark').setup { style = 'darker' }
 require('onedark').load()
 

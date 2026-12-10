@@ -9,7 +9,7 @@ local launcher_jar = vim.fn.glob(
 )
 
 local config_dir = jdtls_home .. "/config_mac"
-local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. vim.fn.fnamemodify(vim.loop.cwd(), ":t")
+local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. vim.fn.fnamemodify(vim.uv.cwd(), ":t")
 
 local cmd = {
   "java",
@@ -31,9 +31,12 @@ local cmd = {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "java",
   callback = function()
+    local root_marker = vim.fs.find({ "gradlew", ".git" }, { upward = true })[1]
+    local root_dir = root_marker and vim.fs.dirname(root_marker) or vim.fn.getcwd()
+
     jdtls.start_or_attach({
       cmd = cmd,
-      root_dir = vim.fs.dirname(vim.fs.find({ "gradlew", ".git" }, { upward = true })[1]),
+      root_dir = root_dir,
       on_attach = lsp_common.on_attach,
     })
   end,
