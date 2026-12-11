@@ -3,6 +3,7 @@ local lsp_common = require("configs.lsp-common")
 
 if vim.fn.executable('lua-language-server') == 1 then
     vim.lsp.config["lua_ls"] = {
+        capabilities = lsp_common.capabilities(),
         settings = {
             Lua = {
                 runtime = { version = 'LuaJIT' },

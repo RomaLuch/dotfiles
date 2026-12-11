@@ -10,6 +10,7 @@ vim.api.nvim_create_autocmd("FileType", {
       cmd = { "gopls" },
       root_dir = vim.fs.root(0, { "go.work", "go.mod", ".git" }),
       filetypes = { "go", "gomod" },
+      capabilities = lsp_common.capabilities(),
       settings = {
         gopls = {
           gofumpt = true,
@@ -20,4 +21,3 @@ vim.api.nvim_create_autocmd("FileType", {
     })
   end,
 })
-
