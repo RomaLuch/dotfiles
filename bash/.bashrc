@@ -3,6 +3,8 @@ export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 export PATH=$JAVA_HOME/bin:$PATH
 
 export JDTLS_HOME=~/opt/jdtls/
+# Lombok-агент для jdtls (версия как в проектах: 1.18.42)
+export LOMBOK_JAR=~/opt/lombok/lombok.jar
 
 export PATH=$PATH:$HOME/go/bin
 
