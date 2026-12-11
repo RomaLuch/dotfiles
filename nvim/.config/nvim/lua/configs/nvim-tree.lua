@@ -17,12 +17,14 @@ require("nvim-tree").setup({
         file = true,
         folder = true,
         folder_arrow = true,
-        git = false,
+        git = true,
+        diagnostics = true,
       },
     },
   },
   diagnostics = {
-    enable = false,
+    enable = true,
+    show_on_dirs = true,
   },
   view = {
     width = 30,
